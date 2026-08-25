@@ -19,7 +19,10 @@ export const generateGeminiResponse = async (prompt) => {
                 }
               ]
             }
-          ]
+          ],
+          generationConfig: {
+            responseMimeType: "application/json"
+          }
         })
 
     })

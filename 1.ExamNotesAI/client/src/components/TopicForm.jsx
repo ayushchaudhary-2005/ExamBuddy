@@ -30,6 +30,9 @@ function TopicForm({ setResult, setLoading, loading, setError }) {
         revisionMode,
         includeDiagram,
         includeChart})
+        if (!result?.data) {
+          throw new Error("Notes response was empty")
+        }
         setResult(result.data)
         setLoading(false)
         setClassLevel("")
@@ -47,7 +50,7 @@ function TopicForm({ setResult, setLoading, loading, setError }) {
 
     } catch (error) {
    console.log(error)
-   setError("Failed to fetch notes from server");
+  setError(error.response?.data?.message || error.message || "Failed to fetch notes from server");
       setLoading(false)
     }
   }

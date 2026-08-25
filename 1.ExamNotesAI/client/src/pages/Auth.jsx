@@ -4,7 +4,7 @@ import { FcGoogle } from "react-icons/fc"
 import { signInWithPopup } from "firebase/auth"
 import axios from "axios"
 import { useDispatch } from "react-redux"
-import { useNavigate, useSearchParams } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import { auth, provider } from "../utils/firebase"
 import { serverUrl } from "../App"
 import { setUserData } from "../redux/userSlice"
@@ -13,20 +13,13 @@ import logo from "../assets/logo.png"
 function Auth() {
     const dispatch = useDispatch()
     const navigate = useNavigate()
-    const [searchParams] = useSearchParams()
     const [isSignup, setIsSignup] = useState(false)
     const [form, setForm] = useState({ name: "", email: "", password: "" })
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(false)
     const [showPassword, setShowPassword] = useState(false)
-    const [canResend, setCanResend] = useState(false)
     const [pointer, setPointer] = useState({ x: 50, y: 50 })
-    const [notice, setNotice] = useState(() => {
-        const status = searchParams.get("verified")
-        if (status === "success") return "Email verified successfully. You can now log in."
-        if (status === "invalid") return "This verification link is invalid or expired."
-        return ""
-    })
+    const [notice, setNotice] = useState("")
 
     const handleChange = (event) => {
         setForm({ ...form, [event.target.name]: event.target.value })
@@ -37,14 +30,13 @@ function Auth() {
         event.preventDefault()
         setError("")
         setLoading(true)
-        setCanResend(false)
         try {
             const endpoint = isSignup ? "/api/auth/signup" : "/api/auth/login"
             const payload = isSignup ? form : { email: form.email, password: form.password }
             const result = await axios.post(serverUrl + endpoint, payload, { withCredentials: true })
             if (isSignup) {
-                setNotice(result.data.message)
-                setForm({ name: "", email: "", password: "" })
+                dispatch(setUserData(result.data))
+                navigate("/")
             } else {
                 dispatch(setUserData(result.data))
                 navigate("/")
@@ -52,9 +44,8 @@ function Auth() {
         } catch (requestError) {
             const status = requestError.response?.status
             const message = requestError.response?.data?.message
-            if (status === 403 && !isSignup) setCanResend(true)
             if (status === 409 && isSignup) {
-                setError("This email is already registered. Switch to Login, then resend verification if needed.")
+                setError("This email is already registered. Switch to Login.")
             } else {
                 setError(message || "Something went wrong. Please try again.")
             }
@@ -66,7 +57,6 @@ function Auth() {
     const handleGoogleAuth = async () => {
         setError("")
         setNotice("")
-        setCanResend(false)
         setLoading(true)
         try {
             const response = await signInWithPopup(auth, provider)
@@ -78,19 +68,6 @@ function Auth() {
             navigate("/")
         } catch (requestError) {
             setError(requestError.response?.data?.message || "Google sign-in failed")
-        } finally {
-            setLoading(false)
-        }
-    }
-
-    const handleResendVerification = async () => {
-        setError("")
-        setLoading(true)
-        try {
-            const result = await axios.post(serverUrl + "/api/auth/resend-verification", { email: form.email })
-            setNotice(result.data.message)
-        } catch (requestError) {
-            setError(requestError.response?.data?.message || "Verification email could not be sent")
         } finally {
             setLoading(false)
         }
@@ -131,8 +108,6 @@ function Auth() {
                     <div className="auth-switch"><span>{isSignup ? "Already have an account?" : "New to ExamNotes AI?"}</span><motion.button type="button" onClick={switchMode} whileHover={{ x: 3 }} whileTap={{ scale: 0.96 }}>{isSignup ? "Log in" : "Create account"}</motion.button></div>
                     {error && <p className="auth-error">{error}</p>}
                     {notice && <p className="auth-success">{notice}</p>}
-                    {canResend && <button type="button" onClick={handleResendVerification} className="auth-resend">Resend verification email</button>}
-
                     <AnimatePresence mode="wait" initial={false}>
                         <motion.form key={isSignup ? "signup" : "login"} onSubmit={handleSubmit} className="auth-form" initial={{ opacity: 0, x: isSignup ? 15 : -15 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: isSignup ? -15 : 15 }} transition={{ duration: 0.22 }}>
                             {isSignup && <label>Full name<input name="name" value={form.name} onChange={handleChange} placeholder="Your name" autoComplete="name" className="auth-input" required /></label>}

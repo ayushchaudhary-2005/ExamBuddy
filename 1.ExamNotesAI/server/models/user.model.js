@@ -14,18 +14,6 @@ const userSchema = new mongoose.Schema({
         type:String,
         select:false
     },
-    isVerified:{
-        type:Boolean,
-        default:false
-    },
-    emailVerificationToken:{
-        type:String,
-        select:false
-    },
-    emailVerificationExpires:{
-        type:Date,
-        select:false
-    },
     credits:{
         type:Number,
         default:50,

@@ -47,8 +47,6 @@
 .auth-switch button { border: 0; background: none; color: white; cursor: pointer; font-weight: 700; padding: 0; }
 .auth-error { border: 1px solid rgb(248 113 113 / 40%); border-radius: 8px; background: rgb(239 68 68 / 10%); color: #fca5a5; font-size: .78rem; margin: -12px 0 18px; padding: 10px 12px; }
 .auth-success { border: 1px solid rgb(74 222 128 / 40%); border-radius: 8px; background: rgb(34 197 94 / 10%); color: #86efac; font-size: .78rem; margin: -12px 0 18px; padding: 10px 12px; }
-.auth-resend { border: 0; background: transparent; color: #d1d5db; cursor: pointer; font-size: .75rem; font-weight: 700; margin: -8px 0 18px; padding: 0; text-decoration: underline; }
-.auth-resend:hover { color: white; }
 .auth-form { display: grid; gap: 16px; }
 .auth-form label { display: grid; gap: 7px; color: #d1d5db; font-size: .77rem; font-weight: 700; }
 .auth-password-wrap { position: relative; }

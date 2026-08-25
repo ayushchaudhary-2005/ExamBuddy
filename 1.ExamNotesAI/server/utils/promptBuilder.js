@@ -97,13 +97,20 @@ REVISION MODE RULES (CRITICAL):
 
 - If REVISION MODE is OFF:
   - Notes must be DETAILED but exam-focused
-  - Write enough content to cover the complete concept map, choosing the number of meaningful sections based on topic breadth and complexity
+  - Write enough content to cover the complete concept map, choosing the number of meaningful sections based on topic breadth and complexity; never compress a broad topic into a short summary
+  - For a normal or broad topic, produce at least 1200 words in notes unless the source topic genuinely has less examinable content
+  - Create a separate Markdown heading for every major concept and at least two focused sub-sections under each major concept when applicable
   - Use descriptive Markdown headings for each major concept
-  - For every major concept, include definition, explanation, relevance and example when applicable
-  - Include formulas, worked steps, comparisons, applications and misconceptions whenever relevant
+  - For every major concept, include: definition, prerequisites, detailed explanation of how or why it works, key characteristics, relevance, one intuitive example, one exam-style example and its connection to other concepts when applicable
+  - Do not merely name a type, step, component or rule: explain each one separately with its purpose, behavior, conditions and consequence
+  - Include formulas, worked steps with variable meanings and units, comparisons, applications, limitations, exceptions and misconceptions whenever relevant
+  - For processes, provide numbered steps and explain what happens at each step, including inputs, outputs and failure cases
+  - For programming topics, include syntax, execution flow, a complete code example, expected output, edge cases and common errors
+  - For broad topics, include a dedicated "Prerequisites" section, a dedicated "Key Terms" section and a dedicated "Concept Connections" section
   - End the notes with sections titled "Exam Focus", "Common Mistakes", "Check Your Understanding" and "Concept Summary"
   - Paragraph length: max 2–4 lines; prefer bullets for dense information
   - No storytelling, filler, repetition or unrelated theory
+  - Before returning JSON, silently audit the notes against every applicable checklist item and expand any section that is only a definition or list of names
 
 IMPORTANCE RULES:
 - Divide sub-topics into THREE categories:
