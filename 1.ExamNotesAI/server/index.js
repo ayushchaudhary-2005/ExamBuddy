@@ -15,7 +15,7 @@ dotenv.config()
 
 
 const app = express()
-const allowedOrigins = [process.env.CLIENT_URL, "http://localhost:5173", "http://localhost:5174"].filter(Boolean)
+const allowedOrigins = ["https://aiexamnotesclient-7unx.onrender.com", "http://localhost:5173", "http://localhost:5174"].filter(Boolean)
 
 app.post(
   "/api/credits/webhook",
