@@ -46,8 +46,10 @@ function Auth() {
             const message = requestError.response?.data?.message
             if (status === 409 && isSignup) {
                 setError("This email is already registered. Switch to Login.")
+            } else if (!requestError.response) {
+                setError("Cannot reach the login server. Check your connection and try again.")
             } else {
-                setError(message || "Something went wrong. Please try again.")
+                setError(message || `Login failed (HTTP ${status}). Please try again.`)
             }
         } finally {
             setLoading(false)
@@ -91,21 +93,21 @@ function Auth() {
                 <motion.div className="auth-intro" initial={{ opacity: 0, x: -28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55 }}>
                     <span className="auth-kicker">A calmer way to study</span>
                     <h1>Turn a blank page<br /><em>into a head start.</em></h1>
-                    <p className="auth-intro-copy">Build sharp, exam-ready notes in minutes. Keep every idea, diagram and revision plan in one focused workspace.</p>
+                    <p className="auth-intro-copy">Practice Class 12 topics with relevant questions from previous-year papers, organized in one focused workspace.</p>
                     <motion.div className="auth-benefits" initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } }}>
                         <Benefit number="01" title="Start instantly" text="50 free credits are waiting for you." />
-                        <Benefit number="02" title="Learn clearly" text="Structured notes made for real revision." />
-                        <Benefit number="03" title="Stay ready" text="Export polished PDFs whenever you need." />
+                        <Benefit number="02" title="Practice by topic" text="Search Mathematics, Physics, Chemistry, and Biology." />
+                        <Benefit number="03" title="Stay grounded" text="Questions come from the stored PYQ collection." />
                     </motion.div>
                 </motion.div>
 
                 <motion.div className="auth-panel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: [0, -5, 0] }} transition={{ opacity: { duration: 0.55, delay: 0.08 }, y: { duration: 7, repeat: Infinity, ease: "easeInOut" } }}>
                     <div className="auth-panel-heading">
-                        <div><span className="auth-kicker">{isSignup ? "Create your workspace" : "Welcome back"}</span><h2>{isSignup ? "Make studying feel lighter." : "Pick up where you left off."}</h2></div>
+                        <div><span className="auth-kicker">{isSignup ? "Create your ExamBuddy account" : "Welcome back"}</span><h2>{isSignup ? "Make studying feel lighter." : "Pick up where you left off."}</h2></div>
                         <span className="auth-mode">{isSignup ? "SIGN UP" : "LOG IN"}</span>
                     </div>
 
-                    <div className="auth-switch"><span>{isSignup ? "Already have an account?" : "New to ExamNotes AI?"}</span><motion.button type="button" onClick={switchMode} whileHover={{ x: 3 }} whileTap={{ scale: 0.96 }}>{isSignup ? "Log in" : "Create account"}</motion.button></div>
+                    <div className="auth-switch"><span>{isSignup ? "Already have an account?" : "New to ExamBuddy?"}</span><motion.button type="button" onClick={switchMode} whileHover={{ x: 3 }} whileTap={{ scale: 0.96 }}>{isSignup ? "Log in" : "Create account"}</motion.button></div>
                     {error && <p className="auth-error">{error}</p>}
                     {notice && <p className="auth-success">{notice}</p>}
                     <AnimatePresence mode="wait" initial={false}>
@@ -113,13 +115,13 @@ function Auth() {
                             {isSignup && <label>Full name<input name="name" value={form.name} onChange={handleChange} placeholder="Your name" autoComplete="name" className="auth-input" required /></label>}
                             <label>Email address<input name="email" value={form.email} onChange={handleChange} type="email" placeholder="you@example.com" autoComplete="email" className="auth-input" required /></label>
                             <label>Password<div className="auth-password-wrap"><input name="password" value={form.password} onChange={handleChange} type={showPassword ? "text" : "password"} placeholder="At least 6 characters" autoComplete={isSignup ? "new-password" : "current-password"} className="auth-input" minLength={6} required /><button type="button" className="auth-password-toggle" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button></div></label>
-                            <motion.button type="submit" disabled={loading} className="auth-primary" whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>{loading ? "Please wait..." : isSignup ? "Create my account" : "Log in to ExamNotes"}<span>↗</span></motion.button>
+                            <motion.button type="submit" disabled={loading} className="auth-primary" whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>{loading ? "Please wait..." : isSignup ? "Create my account" : "Log in to ExamBuddy"}<span>↗</span></motion.button>
                         </motion.form>
                     </AnimatePresence>
 
                     <div className="auth-divider"><span>or continue with</span></div>
                     <motion.button type="button" onClick={handleGoogleAuth} disabled={loading} className="auth-google" whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}><FcGoogle size={20} /> Google</motion.button>
-                    <p className="auth-terms">By continuing, you agree to use ExamNotes AI for personal study.</p>
+                    <p className="auth-terms">By continuing, you agree to use ExamBuddy for personal study.</p>
                 </motion.div>
             </section>
         </main>

@@ -47,12 +47,11 @@ function Footer() {
                 bg-clip-text text-transparent
               "
               style={{ textShadow: "0 6px 18px rgba(0,0,0,0.4)" }}>
-                 ExamNotes <span className="text-gray-400">AI</span>
+                 ExamBuddy
               </span>
 
             </div>
-            <p className="text-sm text-gray-300 max-w-sm">ExamNotes AI helps students generate exam-focused notes,
-            revision material, diagrams, and printable PDFs using AI.</p>
+            <p className="text-sm text-gray-300 max-w-sm">ExamBuddy helps students find relevant Class 12 practice questions from previous-year papers.</p>
 
         </motion.div>
 
@@ -60,7 +59,7 @@ function Footer() {
             <h1 className='text-sm font-semibold text-white mb-4'>Quick Links</h1>
             <ul className='space-y-2 text-sm'>
                 <li onClick={()=>navigate("/notes")} className='text-gray-300 hover:text-white transition-colors'>
-                    Notes
+                    Question Practice
                 </li>
                 <li onClick={()=>navigate("/history")} className='text-gray-300 hover:text-white transition-colors'>History</li>
                 <li onClick={()=>navigate("/pricing")} className='text-gray-300 hover:text-white transition-colors'>Add Credits</li>
@@ -77,7 +76,7 @@ function Footer() {
     </div>
      <div className="my-6 h-px bg-white/10" />
      <p className='text-center text-xs text-gray-500'>
-        © {new Date().getFullYear()} ExamNotes AI. All rights reserved.
+        © {new Date().getFullYear()} ExamBuddy. All rights reserved.
      </p>
    
 

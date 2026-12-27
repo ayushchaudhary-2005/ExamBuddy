@@ -14,16 +14,22 @@ export const getCurrentUser = async (dispatch) => {
     }
 }
 
-export const generateNotes = async (payload) => {
-    try {
-        const result = await axios.post(serverUrl+ "/api/notes/generate-notes" , payload , {withCredentials:true})
-        console.log(result.data)
-        return result.data
+export const searchPyqs = async (payload) => {
+    const result = await axios.post(
+        serverUrl + "/api/pyqs/search",
+        payload,
+        { withCredentials: true }
+    )
+    return result.data
+}
 
-    } catch (error) {
-        console.log(error)
-        throw error
-    }
+export const loadMorePyqs = async (payload) => {
+    const result = await axios.post(
+        serverUrl + "/api/pyqs/more",
+        payload,
+        { withCredentials: true }
+    )
+    return result.data
 }
 
 export const downloadPdf = async (result) => {
@@ -39,11 +45,11 @@ export const downloadPdf = async (result) => {
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "ExamNotesAI.pdf";
+    link.download = "ExamBuddy.pdf";
     link.click();
 
     window.URL.revokeObjectURL(url);
-    } catch (error) {
+    } catch {
          throw new Error("PDF download failed");
 
     }

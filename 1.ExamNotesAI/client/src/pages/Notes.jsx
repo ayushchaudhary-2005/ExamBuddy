@@ -30,8 +30,8 @@ function Notes() {
       >
         <div onClick={() => navigate("/")} className='cursor-pointer'><h1 className='text-2xl font-bold
             bg-linear-to-r from-white via-gray-300 to-white
-            bg-clip-text text-transparent'>ExamNotes AI</h1>
-          <p className='text-sm text-gray-300 mt-1'>AI-powered exam-oriented notes & revision</p></div>
+            bg-clip-text text-transparent'>ExamBuddy</h1>
+          <p className='text-sm text-gray-300 mt-1'>Class 12 PYQ question practice</p></div>
 
         <div className='flex items-center gap-4 flex-wrap'>
           <button className='flex items-center gap-2 
@@ -60,7 +60,7 @@ function Notes() {
       hover:bg-white/20
       transition
       flex items-center gap-2'>
-        📚 Your Notes
+        📚 Practice History
 
 
           </button>
@@ -82,7 +82,7 @@ function Notes() {
             transition={{ repeat: Infinity, duration: 1.2 }}
             className="text-center text-black font-medium mb-6"
           >
-            Generating exam-focused notes…
+            Searching the PYQ question database…
           </motion.div>
         )}
 
@@ -104,7 +104,7 @@ function Notes() {
             ">
                <span className="text-4xl mb-3">📘</span>
             <p className="text-sm">
-              Generated notes will appear here
+              Relevant practice questions will appear here
             </p>
 
      </motion.div>}
@@ -118,17 +118,15 @@ function Notes() {
       lg:grid lg:grid-cols-4
       gap-6'>
 
-        <div className='lg:col-span-1'>
+        {result.kind !== "question_practice" && <div className='lg:col-span-1'>
           <Sidebar result={result}/>
 
 
-        </div>
+        </div>}
 
-        <div className='lg:col-span-3
-        rounded-2xl
-        bg-white
-        shadow-[0_15px_40px_rgba(0,0,0,0.15)]
-        p-6'>
+        <div className={`rounded-2xl bg-white p-6 shadow-[0_15px_40px_rgba(0,0,0,0.15)] ${
+          result.kind === "question_practice" ? "lg:col-span-4" : "lg:col-span-3"
+        }`}>
           <FinalResult result={result}/>
 
         </div>

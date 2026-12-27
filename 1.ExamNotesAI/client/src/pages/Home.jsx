@@ -30,7 +30,7 @@ function Home() {
                 textShadow: "0 18px 40px rgba(0,0,0,0.25)",
               }}
             >
-              Create Smart <br /> AI Notes in Seconds
+              Practice with <br /> Real PYQ Questions
 
 
             </motion.h1>
@@ -44,9 +44,9 @@ function Home() {
                 textShadow: "0 18px 40px rgba(0,0,0,0.25)",
               }}
             >
-              Generate exam-focused notes, project documentation,
-              flow diagrams and revision-ready content using AI —
-              faster, cleaner and smarter.
+              Choose a Class 12 subject and topic to find relevant questions
+              from the uploaded previous-year papers. Questions come from the
+              question database, not AI-generated guesses.
 
             </motion.p>
             
@@ -99,10 +99,10 @@ function Home() {
 
       {/* bottom */}
       <section className='max-w-6xl mx-auto px-8 py-32 grid grid-cols-1 md:grid-cols-4 gap-10'>
-        <Feature icon="📘" title="Exam Notes" des="High-yield exam-oriented notes with revision points."/>
-        <Feature icon="📂" title="Project Notes" des="Well-structured content for assignments and projects." />
-        <Feature icon="📊" title="Diagrams" des="Auto-generated visual diagrams for clarity." />
-        <Feature icon="⬇️" title="PDF Download" des="Download clean, printable PDFs instantly." />
+        <Feature icon="📘" title="PYQ Practice" des="Find questions already stored from previous-year papers."/>
+        <Feature icon="🎯" title="Topic Search" des="Search Class 12 Mathematics, Physics, Chemistry, and Biology topics." />
+        <Feature icon="🔎" title="Relevant Results" des="Review matching questions and their available source details." />
+        <Feature icon="🛡️" title="Grounded Content" des="The question database is the source of every displayed question." />
 
       </section>
       <Footer/>

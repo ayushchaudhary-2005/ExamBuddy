@@ -37,7 +37,10 @@ const [activeNoteId, setActiveNoteId] = useState(null);
 try {
   const res = await axios.get(serverUrl + `/api/notes/${noteId}`,{withCredentials:true})
 
-  setSelectedNote(res.data.content)
+  setSelectedNote({
+    ...res.data.content,
+    ...(res.data._id ? { noteId: res.data._id } : {})
+  })
 setLoading(false)
 } catch (error) {
   console.log(error)
@@ -77,8 +80,8 @@ setLoading(false)
     ">
       <div onClick={() => navigate("/")} className='cursor-pointer'><h1 className='text-2xl font-bold
                   bg-linear-to-r from-white via-gray-300 to-white
-                  bg-clip-text text-transparent'>ExamNotes AI</h1>
-                <p className='text-sm text-gray-300 mt-1'>AI-powered exam-oriented notes & revision</p></div>
+                  bg-clip-text text-transparent'>ExamBuddy</h1>
+                <p className='text-sm text-gray-300 mt-1'>Class 12 PYQ question practice</p></div>
       
               <div className='flex items-center gap-4 '>
 
@@ -137,14 +140,14 @@ setLoading(false)
 
               <div className='mb-4 space-y-1'>
                 <button onClick={()=>navigate("/notes")} className='w-full px-3 py-2 rounded-lg text-sm text-gray-200 bg-white/10  text-start hover:bg-white/20'>
-                ➕ New Notes
+                ➕ New Practice
                 </button>
 
                 <hr className="border-white/10 mb-4" />
 
 
                 <h2 className='mb-4 text-lg font-bold bg-gradient-to-r from-white via-gray-300 to-white bg-clip-text text-transparent'>
-                  📚 Your Notes
+                  📚 Practice History
                 </h2>
 
                 {topics.length === 0 && (
@@ -167,9 +170,10 @@ setLoading(false)
 
               <div className='flex flex-wrap gap-2 mt-2 text-xs'>
 
-                {t.classLevel && <span className='px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300'>ClassLevel : {t.classLevel}</span>}
+                {t.classLevel && <span className='px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300'>{t.classLevel}</span>}
 
-                {t.examType&& <span className='px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300'> {t.examType}</span>}
+                {t.subject && <span className='px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300'>{t.subject}</span>}
+                {t.examType && <span className='px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300'>{t.examType}</span>}
 
               </div>
 

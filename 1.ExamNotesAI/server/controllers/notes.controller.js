@@ -3,7 +3,7 @@ import Notes from "../models/notes.model.js"
 
 export const getMyNotes = async (req, res) => {
     try {
-        const notes = await Notes.find({ user: req.userId }).select("topic classLevel examType revisionMode includeDiagram includeChart createdAt").sort({ createdAt: -1 })
+        const notes = await Notes.find({ user: req.userId }).select("topic classLevel examType subject revisionMode includeDiagram includeChart createdAt").sort({ createdAt: -1 })
         if (!notes) {
             return res.status(404).json({
                 error: "Notes not found"
@@ -30,6 +30,8 @@ export const getSingleNotes = async (req, res) => {
         return res.json({
       content: notes.content,
       topic: notes.topic,
+      classLevel: notes.classLevel,
+      subject: notes.subject,
       createdAt: notes.createdAt
     });
     } catch (error) {

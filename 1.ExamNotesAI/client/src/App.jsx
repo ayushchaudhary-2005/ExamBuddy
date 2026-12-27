@@ -9,7 +9,10 @@ import Notes from './pages/Notes'
 import Pricing from './pages/Pricing'
 import PaymentSuccess from './pages/PaymentSuccess'
 import PaymentFailed from './pages/PaymentFailed'
-export const serverUrl = "https://aiexamnotesserver-aine.onrender.com"
+const defaultServerUrl = import.meta.env.DEV
+  ? "http://localhost:8001"
+  : "https://aiexamnotesserver-aine.onrender.com"
+export const serverUrl = import.meta.env.VITE_SERVER_URL || defaultServerUrl
 
 function App() {
   const dispatch = useDispatch()

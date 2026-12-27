@@ -84,6 +84,7 @@ export const login = async (req, res) => {
         await issueAuthCookie(res, user._id)
         return res.status(200).json(sanitizeUser(user))
     } catch (error) {
+        console.error("Login error:", error.message)
         return res.status(500).json({ message: "Login failed" })
     }
 }
@@ -114,4 +115,3 @@ export const logOut = async (req,res) => {
         return res.status(500).json({message:`Logout Error  ${error}`})
     }
 }
-
